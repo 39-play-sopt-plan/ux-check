@@ -1,6 +1,6 @@
 # 결과 예시: 모임 신청 샘플 앱 QA 진단
 
-AI가 샘플 앱을 직접 눌러 보며 `qa-sheet.md`의 케이스를 실행하고, 지나간 화면을 UX 원칙 P1~P18로 점검한 결과입니다.
+AI가 샘플 앱을 직접 눌러 보며 `qa-sheet.xlsx`의 케이스를 실행하고, 지나간 화면을 UX 원칙 P1~P18로 점검한 결과입니다. 같은 결과를 엑셀로 받은 파일은 `qa-result.xlsx`입니다.
 
 ## 진단 요약
 - 대상: https://claude.ai/artifact/VyjjiZQqCLkpdJWDmq7JSS / 플랫폼: 모바일 웹 / 적용 묶음: A, B, D, F (C 해당 없음: 입력칸 없음, E 해당 없음: 권한, 동의, 결제 없음)
