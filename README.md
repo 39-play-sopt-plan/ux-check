@@ -12,7 +12,7 @@ AI가 하는 일은 세 가지입니다.
 
 ## 샘플 앱으로 돌려 본 결과
 
-[모임 신청 샘플 앱](https://claude.ai/artifact/VyjjiZQqCLkpdJWDmq7JSS)을 [샘플 QA 시트](examples/qa-sheet.md) 7줄로 돌렸습니다.
+[모임 신청 샘플 앱](https://claude.ai/artifact/VyjjiZQqCLkpdJWDmq7JSS)을 [샘플 QA 시트](examples/qa-sheet.xlsx) 7줄로 돌렸습니다.
 
 | | 결과 |
 | --- | --- |
@@ -34,7 +34,7 @@ AI가 하는 일은 세 가지입니다.
 | TC-03, 추가-02 / UX 위반, 실패 | TC-04 / 통과, UX 위반 | 추가-03 / 실패 |
 | 버튼이 '참여 확정' 하나뿐이고, 바깥을 눌러도 닫히지 않습니다. (P1, P9) | 회색 버튼만 있고 왜 못 누르는지 안내가 없습니다. (P5) | 완료 후 뒤로 가기를 하면 다시 신청할 수 있는 것처럼 보입니다. (P10, P8) |
 
-전체 결과는 [examples/result-example.md](examples/result-example.md)에 있습니다. QA 시트 실행 결과, 추가 케이스, 담당별 수정 요청, 기획에 확인할 질문까지 들어 있습니다.
+AI가 돌려준 결과 엑셀은 [examples/qa-result.xlsx](examples/qa-result.xlsx)입니다. QA 시트 실행 결과와 캡처, 추가 케이스, 담당별 수정 요청이 시트별로 들어 있습니다. 같은 내용을 [examples/result-example.md](examples/result-example.md)에서 바로 볼 수 있습니다.
 
 ## 일반 QA와 다른 점
 
@@ -52,8 +52,9 @@ ux-check/
 ├── references/
 │   └── ux-principles.md          # UX 점검 기준 P1~P18
 └── examples/
-    ├── qa-sheet.md               # 샘플 기획 QA 시트
-    ├── result-example.md         # 샘플 앱 진단 결과
+    ├── qa-sheet.xlsx             # 샘플 기획 QA 시트 (AI에 첨부하는 파일)
+    ├── qa-result.xlsx            # AI가 돌려준 진단 결과 엑셀
+    ├── result-example.md         # 진단 결과를 웹에서 바로 보는 용
     └── captures/                 # 진단 때 찍은 캡처
 ```
 
@@ -66,13 +67,13 @@ ux-check/
 
 ### 2. 실행
 
-QA 시트를 붙여 넣거나 첨부하고 이렇게 보냅니다.
+QA 시트 엑셀을 첨부하고 이렇게 보냅니다.
 
 ```
-이 앱 QA해 줘. QA 시트는 붙여 넣은 거야. 실패한 곳은 캡처해 줘. <앱 주소>
+이 앱 QA해 줘. QA 시트는 첨부한 엑셀이야. 결과는 엑셀로 주고, 실패한 곳은 캡처해서 넣어 줘. <앱 주소>
 ```
 
-엑셀이나 구글 시트에 있는 QA 시트는 표를 복사해 붙여 넣으면 됩니다. 열 이름과 케이스 번호는 그대로 따라갑니다. QA 시트가 없으면 앱 주소만 줘도 되고, 그때는 UX 원칙 점검과 추가 케이스만 나옵니다.
+AI는 첨부한 시트의 열과 케이스 번호를 그대로 두고, 오른쪽에 실제 결과, 결과, UX 점검, 캡처 열을 채운 엑셀을 돌려줍니다. 구글 시트는 파일 → 다운로드 → Microsoft Excel(.xlsx)로 받아서 첨부하면 됩니다. QA 시트가 없으면 앱 주소만 줘도 되고, 그때는 UX 원칙 점검과 추가 케이스만 나옵니다.
 
 ### 3. 브라우저를 못 쓰는 도구라면
 
