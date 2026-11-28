@@ -56,14 +56,25 @@ ux-check/
     ├── qa-result.xlsx            # AI가 돌려준 진단 결과 엑셀
     ├── result-example.md         # 진단 결과를 웹에서 바로 보는 용
     └── captures/                 # 진단 때 찍은 캡처
+dist/
+├── ux-check-chatgpt.zip          # ChatGPT 앱에 올리는 플러그인 묶음
+└── ux-check-claude.zip           # Claude에 올리는 스킬 묶음
 ```
 
 ## 사용법
 
 ### 1. 준비
 
-- 브라우저를 직접 조작할 수 있는 AI 도구를 씁니다. Claude in Chrome, Claude Code와 Playwright MCP 같은 도구입니다.
-- 이 폴더를 그 도구에 스킬로 등록합니다. 스킬을 등록할 수 없는 도구라면 `SKILL.md`와 `references/ux-principles.md`를 대화에 첨부합니다.
+브라우저를 직접 조작할 수 있는 AI 도구를 씁니다. 도구마다 등록 방법이 다릅니다.
+
+| 도구 | 올리는 파일 | 등록 방법 |
+|---|---|---|
+| ChatGPT 데스크톱 앱 | `dist/ux-check-chatgpt.zip` | 왼쪽 플러그인 → 추가 → 플러그인 압축 파일 업로드 → 플러그인 추가 → 플러그인 설치 |
+| Claude (웹, 데스크톱 앱) | `dist/ux-check-claude.zip` | 사용자 지정 → 스킬 → + → 스킬 업로드 |
+| Claude Code | 이 레포 폴더 | `~/.claude/skills/ux-check/`에 `SKILL.md`와 `references/`를 넣기 |
+| 스킬 기능이 없는 도구 | `SKILL.md`, `references/ux-principles.md` | 대화에 첨부 |
+
+ChatGPT 앱의 Work 모드는 채팅에 첨부한 파일을 못 읽을 때가 있습니다. 그럴 때는 QA 시트를 폴더 하나에 넣고 `프로젝트 선택 → 새 프로젝트`에서 그 폴더를 소스 폴더로 고른 다음 대화를 시작합니다.
 
 ### 2. 실행
 
