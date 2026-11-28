@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모임 신청 샘플 앱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 실습용 앱. 진짜 서비스처럼 보이되 조용하게.
+IDEA: 휴대폰 한 대를 책상 위에 올려 둔 QA 테스트 기기.
+PICTURE: 가운데 휴대폰 화면 자체가 그림. 바깥은 안내 한 줄.
+COLOUR and TYPE: 흰 화면, 잉크색, 러닝 크루 오렌지 하나. Noto Sans KR.
+LAYOUT: 위에 짧은 안내, 가운데 375px 휴대폰, 아래 초기화 안내.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#16191c);--ink:light-dark(#16181b,#e9ecef);--sub:light-dark(#5b6168,#a3a9b0);--card:#ffffff;--line:#e6e8eb;--brand:#ff6a2b;--dark:#1f2328}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;padding:28px 16px 40px;display:grid;justify-items:center;gap:18px}
+.intro{text-align:center;max-width:520px}
+.intro h1{font-size:24px;line-height:1.2;margin:0 0 6px}
+.intro p{margin:0;color:var(--sub);font-size:14px}
+.phone{width:375px;max-width:100%;height:720px;background:var(--card);color:#16181b;border-radius:28px;box-shadow:0 0 0 10px #22262b,0 18px 50px rgba(0,0,0,.25);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.status{height:24px;background:#f6f7f8;flex:none}
+.top{height:56px;display:flex;align-items:center;gap:6px;padding:0 8px;border-bottom:1px solid var(--line);flex:none}
+.top h2{font-size:17px;margin:0;flex:1}
+.icon{width:44px;height:44px;border:0;background:none;font-size:22px;cursor:pointer;color:#16181b}
+.like{width:24px;height:24px;font-size:16px;padding:0;border:0;background:none;cursor:pointer;color:#16181b}
+.body{flex:1;overflow-y:auto}
+.list{padding:14px;display:grid;gap:12px}
+.card{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+.card .thumb{width:72px;height:72px;border-radius:10px;flex:none}
+.card b{display:block;font-size:15px}
+.card span{font-size:13px;color:#5b6168}
+.card.closed{opacity:.45}
+.hero{height:180px}
+.info{padding:18px 20px}
+.info h3{font-size:21px;margin:0 0 12px}
+.info p{margin:4px 0;font-size:14px}
+.desc{padding:0 20px 20px;font-size:14px;color:#5b6168;border-top:1px solid var(--line);padding-top:16px;margin:0 20px;padding-left:0;padding-right:0}
+.foot{padding:14px 20px 18px;border-top:1px solid var(--line);flex:none}
+.btn{width:100%;height:52px;border-radius:12px;border:0;font:700 16px "Noto Sans KR",sans-serif;cursor:pointer;background:var(--dark);color:#fff}
+.btn:disabled{background:#d3d6da;color:#8b9096;cursor:default}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:12px 20px 18px;display:none}
+.sheet .handle{width:40px;height:4px;border-radius:2px;background:#d3d6da;margin:0 auto 18px}
+.sheet h4{font-size:18px;margin:0 0 10px}
+.sheet p{margin:2px 0;font-size:14px;color:#5b6168}
+.sheet .btn{margin-top:22px}
+.toast{position:absolute;left:20px;right:20px;bottom:96px;background:#2b2f34;color:#fff;border-radius:10px;padding:14px;font-size:14px;text-align:center;display:none}
+.done{flex:1;display:grid;place-content:center;justify-items:center;gap:10px;padding:20px;text-align:center}
+.check{width:84px;height:84px;border-radius:50%;background:#ffe7dc;color:var(--brand);font-size:40px;display:grid;place-items:center}
+.done h3{font-size:23px;margin:6px 0 0}
+.done p{margin:0;font-size:14px;color:#5b6168}
+.note{font-size:13px;color:var(--sub);text-align:center;max-width:520px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="intro">
+    <h1>모임 신청 샘플 앱</h1>
+    <p>UX 점검 실습용 앱이에요. 사용자처럼 눌러 보면서 화면을 캡처하세요. 일부러 넣은 문제가 숨어 있어요.</p>
+  </div>
+  <div class="phone" id="phone" aria-label="모임 신청 앱 화면"></div>
+  <p class="note">새로고침하면 처음 상태로 돌아가요. 데이터는 이 화면에서만 바뀌고 어디에도 저장되지 않아요.</p>
+</div>
+<script>
+{
+const meets = {
+  run:  {title:'성수 러닝 크루 정기런', date:'11월 30일(일) 오전 8:00', place:'서울숲 3번 출구', count:7, max:10, color:'#ffb48f', desc:'서울숲 한 바퀴 5km를 천천히 같이 뛰어요. 처음 오셔도 괜찮아요.'},
+  yoga: {title:'한강 선셋 요가', date:'11월 29일(토) 오후 4:30', place:'뚝섬한강공원 자벌레 앞', count:10, max:10, color:'#b9c8ff', desc:'해 질 녘 한강에서 1시간 동안 요가를 해요. 매트는 각자 챙겨 와요.'}
+};
+const phone = document.getElementById('phone');
+let current = null, busy = false;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function listView(){
+  return `<div class="status"></div>
+  <div class="top"><h2 style="padding-left:12px">이번 주 모임</h2></div>
+  <div class="body"><div class="list">
+    ${Object.entries(meets).map(([id,m]) => `
+      <button class="card${m.count>=m.max?' closed':''}" data-go="${id}">
+        <div class="thumb" style="background:${m.color}"></div>
+        <div><b>${esc(m.title)}</b><span>${esc(m.date)}</span><br><span>참여 인원 ${m.count}/${m.max}명</span></div>
+      </button>`).join('')}
+  </div></div>`;
+}
+function detailView(id){
+  const m = meets[id], full = m.count >= m.max;
+  return `<div class="status"></div>
+  <div class="top"><button class="icon" data-act="back" aria-label="뒤로 가기">←</button><h2>모임 상세</h2><button class="like" data-act="like">♡</button><span style="width:10px"></span></div>
+  <div class="body">
+    <div class="hero" style="background:${m.color}"></div>
+    <div class="info"><h3>${esc(m.title)}</h3>
+      <p>날짜 ${esc(m.date)}</p><p>장소 ${esc(m.place)}</p><p id="cnt">참여 인원 ${m.count}/${m.max}명</p></div>
+    <p class="desc">${esc(m.desc)}</p>
+  </div>
+  <div class="foot"><button class="btn" data-act="open" ${full?'disabled':''}>신청하기</button></div>
+  <div class="dim" id="dim"></div>
+  <div class="sheet" id="sheet"><div class="handle"></div>
+    <h4>모임에 참여할까요?</h4><p>${esc(m.title)}</p><p>${esc(m.date)}, ${esc(m.place)}</p>
+    <button class="btn" data-act="confirm">참여 확정</button></div>
+  <div class="toast" id="toast"></div>`;
+}
+function doneView(){
+  return `<div class="status"></div>
+  <div class="done"><div class="check">✓</div><h3>신청 완료!</h3><p>모임 3일 전에 알림을 보내 드려요.</p></div>`;
+}
+function render(){
+  const h = location.hash.slice(1);
+  if (meets[h]) { current = h; phone.innerHTML = detailView(h); }
+  else if (h === 'done') { phone.innerHTML = doneView(); }
+  else { current = null; phone.innerHTML = listView(); }
+}
+function toast(msg){
+  const t = document.getElementById('toast'); if (!t) return;
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 3000);
+}
+phone.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) { location.hash = go.dataset.go; return; }
+  const act = e.target.closest('[data-act]')?.dataset.act;
+  if (act === 'back') { location.hash = 'home'; }
+  if (act === 'like') { e.target.textContent = e.target.textContent === '♡' ? '♥' : '♡'; }
+  if (act === 'open') {
+    document.getElementById('dim').style.display = 'block';
+    document.getElementById('sheet').style.display = 'block';
+  }
+  if (act === 'confirm') {
+    const m = meets[current]; if (!m) return;
+    if (m.applied && !busy) { toast('Error 409: duplicate request'); closeSheet(); return; }
+    m.count += 1; m.applied = true;
+    const c = document.getElementById('cnt'); if (c) c.textContent = `참여 인원 ${m.count}/${m.max}명`;
+    busy = true;
+    setTimeout(() => { busy = false; location.hash = 'done'; }, 1500);
+  }
+});
+function closeSheet(){
+  const d = document.getElementById('dim'), s = document.getElementById('sheet');
+  if (d) d.style.display = 'none'; if (s) s.style.display = 'none';
+}
+window.addEventListener('hashchange', render);
+render();
+}
+</script>
+</body>
+</html>
